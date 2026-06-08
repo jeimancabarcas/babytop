@@ -144,7 +144,7 @@ export default function App() {
           <nav className="hidden lg:flex items-center gap-8 text-xs font-semibold text-slate-500 uppercase tracking-widest">
             <button onClick={() => scrollToSection("caracteristicas")} className="hover:text-slate-900 border-b-2 border-transparent hover:border-brand-yellow pb-1 transition-all cursor-pointer">Características</button>
             <button onClick={() => scrollToSection("guia-tallas")} className="hover:text-slate-900 border-b-2 border-transparent hover:border-brand-yellow pb-1 transition-all cursor-pointer">Tallas</button>
-            <button onClick={() => scrollToSection("reseñas")} className="hover:text-slate-900 border-b-2 border-brand-yellow pb-1 transition-all cursor-pointer">Opiniones</button>
+            <button onClick={() => scrollToSection("reseñas")} className="hover:text-slate-900 border-b-2 border-transparent hover:border-brand-yellow pb-1 transition-all cursor-pointer">Opiniones</button>
             <button onClick={() => scrollToSection("garantias")} className="hover:text-slate-900 border-b-2 border-transparent hover:border-brand-yellow pb-1 transition-all cursor-pointer">Garantías</button>
             <button onClick={() => scrollToSection("faq")} className="hover:text-slate-900 border-b-2 border-transparent hover:border-brand-yellow pb-1 transition-all cursor-pointer">FAQ</button>
           </nav>
