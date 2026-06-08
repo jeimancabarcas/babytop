@@ -37,7 +37,7 @@ export function OrderTracker() {
         paymentMethod: "cod",
         status: "en_camino",
         date: "2026-06-07",
-        total: 89900,
+        total: 120000,
       };
     }
 
@@ -54,7 +54,7 @@ export function OrderTracker() {
         paymentMethod: "cod",
         status: "entregado",
         date: "2026-06-05",
-        total: 61800, // 49900 + 11950 shipping
+        total: 70000, // 70000 (Envío gratis)
       };
     }
 
