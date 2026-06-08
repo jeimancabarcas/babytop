@@ -1,0 +1,6 @@
+{
+  "name": "Body de la Selección Colombia para Bebés",
+  "description": "Consigue el body de la Selección Colombia en algodón suave y transpirable para los más pequeños. Ideal para motivar la pasión tricolor desde la cuna.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
