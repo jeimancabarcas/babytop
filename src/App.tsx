@@ -78,16 +78,19 @@ export default function App() {
       bg: "from-brand-yellow/35 via-brand-yellow/15 to-transparent",
       border: "border-brand-yellow",
       description: "Amarillo Tricolor Oficial: Inspirado en la pasión número uno de toda Colombia.",
+      image: "/1769702166amarillo.webp"
     },
     blue: {
       bg: "from-brand-blue/35 via-brand-blue/15 to-transparent",
       border: "border-brand-blue",
       description: "Azul Profundo Alternativo: Variante elegante con detalles tricolor en el pecho.",
+      image: "/1769702166azul rey.webp"
     },
     red: {
       bg: "from-brand-red/35 via-brand-red/15 to-transparent",
       border: "border-brand-red",
       description: "Rojo Pasión de Visitante: Ideal para destacar con fuerzas y mucha alegría.",
+      image: "/1769702166rojo.webp"
     }
   };
 
@@ -119,15 +122,18 @@ export default function App() {
       </div>
 
       {/* 2. Elegant Navigation Header */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 py-4 px-4 md:px-8 shadow-sm">
-        <div className="max-w-7xl mx-auto flex justify-between items-center">
-          <div className="flex items-center gap-2">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 py-3 sm:py-4 px-4 md:px-8 shadow-sm">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4">
+          <div className="flex items-center gap-3">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-brand-yellow rounded-sm flex items-center justify-center font-bold text-brand-blue shadow-sm">
-                🇨🇴
-              </div>
-              <span className="font-black text-xl tracking-tighter uppercase italic text-slate-900 leading-none">
-                MiniSelección
+              <img 
+                src="/logofcf.png" 
+                alt="Logo FCF" 
+                className="h-8 w-auto object-contain select-none" 
+                referrerPolicy="no-referrer" 
+              />
+              <span className="font-display font-bold text-xl tracking-tight uppercase text-slate-900 leading-none">
+                MiniSele
               </span>
             </div>
             <span className="text-[10px] text-slate-400 uppercase tracking-widest font-black border-l border-slate-200 pl-2 ml-1 hidden sm:inline leading-none">
@@ -142,13 +148,14 @@ export default function App() {
             <button onClick={() => scrollToSection("garantias")} className="hover:text-slate-900 border-b-2 border-transparent hover:border-brand-yellow pb-1 transition-all cursor-pointer">Garantías</button>
             <button onClick={() => scrollToSection("faq")} className="hover:text-slate-900 border-b-2 border-transparent hover:border-brand-yellow pb-1 transition-all cursor-pointer">FAQ</button>
           </nav>
-
-          <button
-            onClick={() => scrollToSection("formulario-compra")}
-            className="bg-brand-red hover:bg-[#b00e1f] text-white font-display text-xs font-black py-2.5 px-4.5 rounded-sm tracking-widest uppercase transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm"
-          >
-            <ShoppingBag size={14} /> PEDIR CONTRAENTREGA
-          </button>
+          <div className="w-full sm:w-auto">
+            <button
+              onClick={() => scrollToSection("formulario-compra")}
+              className="w-full sm:w-auto justify-center bg-brand-red hover:bg-[#b00e1f] text-white font-display text-xs font-black py-2.5 px-4.5 rounded-sm tracking-widest uppercase transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm text-center"
+            >
+              <ShoppingBag size={14} /> PEDIR CONTRAENTREGA
+            </button>
+          </div>
         </div>
       </header>
 
@@ -229,7 +236,7 @@ export default function App() {
                 <Timer size={20} className="text-brand-red animate-pulse" />
                 <div>
                   <span className="font-bold text-xs uppercase text-slate-800 block">OFERTA DE HORA</span>
-                  <span className="text-[10px] text-gray-500 leading-none">Termina el descuento y obsequios del mundial en:</span>
+                  <span className="text-[10px] text-gray-500 leading-none">Termina el descuento del mundial en:</span>
                 </div>
               </div>
               <div className="flex gap-1.5 font-mono text-xs md:text-sm">
@@ -286,69 +293,33 @@ export default function App() {
               <span className="text-lg font-black text-brand-yellow">MUNDIAL</span>
             </div>
 
-            {/* Beautiful customized graphic simulation of a Colombia bodysuit because image tool had quota limits */}
-            <div className="relative rounded-2xl aspect-[9/10] bg-slate-50 border border-slate-100 p-4 overflow-hidden flex flex-col justify-between mb-5">
+            {/* Real product color previews for yellow/blue/red bodysuit color options */}
+            <div className="relative rounded-2xl aspect-[9/10] bg-slate-50 border border-slate-100 overflow-hidden flex flex-col justify-between mb-5 shadow-inner">
               
               {/* Product Background Layout Color Shift */}
-              <div className={`absolute inset-0 bg-gradient-to-br ${colorDisplayData[bodyColor].bg} opacity-15 transition-all duration-500`}></div>
+              <div className={`absolute inset-0 bg-gradient-to-br ${colorDisplayData[bodyColor].bg} opacity-20 transition-all duration-500`}></div>
               
-              {/* Central stylized model display vector */}
-              <div className="my-auto flex flex-col items-center justify-center relative py-6">
-                
-                {/* Yellow/Blue/Red Colorized Body Illustration mock */}
-                <div className={`relative w-48 h-64 rounded-b-[4rem] rounded-t-3xl border-4 ${bodyColor === 'yellow' ? 'bg-brand-yellow border-brand-yellow' : bodyColor === 'blue' ? 'bg-brand-blue border-brand-blue' : 'bg-brand-red border-brand-red'} shadow-lg p-3 transition-all duration-500 flex flex-col justify-between`}>
-                  
-                  {/* Shoulders detail */}
-                  <div className="absolute -top-3 left-4 right-4 h-4 bg-inherit border-x-4 border-t-4 border-inherit rounded-t-xl"></div>
-                  
-                  {/* Colombia National Flag Badge on left chest */}
-                  <div className="flex justify-between items-start mt-1">
-                    <div className="w-10 h-6 border-2 border-white/80 rounded shadow-sm flex flex-col">
-                      <div className="bg-amber-400 h-1/2 w-full"></div>
-                      <div className="bg-blue-600 h-1/4 w-full"></div>
-                      <div className="bg-red-600 h-1/4 w-full"></div>
-                    </div>
-                    {/* Tiny retro numbers or soccer brand detail */}
-                    <div className="font-display font-black text-[10px] text-white/50 tracking-wider">
-                      COLOMBIA
-                    </div>
-                  </div>
-
-                  {/* Central gorgeous Colombia soccer crest emblem */}
-                  <div className="flex flex-col items-center my-auto">
-                    <div className="w-14 h-14 rounded-full bg-white flex items-center justify-center border-2 border-amber-400 shadow-md">
-                      <span className="font-display font-black text-amber-950 text-[26px]">🇨🇴</span>
-                    </div>
-                    
-                    <div className="mt-2 text-center">
-                      <span className="font-display text-[10px] font-black tracking-widest text-slate-950 bg-white/70 px-2 py-0.5 rounded-full uppercase leading-none block">
-                        MI PRIMER MUNDIAL
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Body snaps / broches simulated circles at the very bottom */}
-                  <div className="flex justify-center gap-4 mb-1">
-                    <div className="w-3.5 h-3.5 rounded-full bg-slate-300/80 border-2 border-slate-500/10 flex items-center justify-center">
-                      <span className="w-1.5 h-1.5 rounded-full bg-slate-500/50 block"></span>
-                    </div>
-                    <div className="w-3.5 h-3.5 rounded-full bg-slate-300/80 border-2 border-slate-500/10 flex items-center justify-center">
-                      <span className="w-1.5 h-1.5 rounded-full bg-slate-500/50 block"></span>
-                    </div>
-                    <div className="w-3.5 h-3.5 rounded-full bg-slate-300/80 border-2 border-slate-500/10 flex items-center justify-center">
-                      <span className="w-1.5 h-1.5 rounded-full bg-slate-500/50 block"></span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Ground reflection shadow */}
-                <div className="w-40 h-3 bg-gray-900/10 rounded-full blur-md mt-4"></div>
+              {/* Central Premium Image Display with motion crossfade */}
+              <div className="absolute inset-x-0 top-0 bottom-12 flex items-center justify-center p-3">
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={bodyColor}
+                    src={colorDisplayData[bodyColor].image}
+                    alt={`Body Selección Colombia - ${bodyColor}`}
+                    className="max-w-full max-h-full object-contain rounded-xl select-none"
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.95 }}
+                    transition={{ duration: 0.25 }}
+                    referrerPolicy="no-referrer"
+                  />
+                </AnimatePresence>
               </div>
 
               {/* Specifications labels overlayed */}
-              <div className="flex justify-between items-center bg-white/80 backdrop-blur-sm p-2 rounded-xl border border-gray-100 text-[10px] text-gray-500 z-10">
-                <span className="font-semibold text-slate-800">Modelo Seleccionable:</span>
-                <span className="uppercase font-bold text-amber-600 font-display">Tricolor {bodyColor}</span>
+              <div className="absolute bottom-3 left-3 right-3 flex justify-between items-center bg-white/90 backdrop-blur-sm p-2 rounded-xl border border-gray-150 text-[10px] text-gray-500 z-10 shadow-sm">
+                <span className="font-semibold text-slate-800">Modelo Seleccionado:</span>
+                <span className="uppercase font-extrabold text-brand-red font-display">Tricolor {bodyColor}</span>
               </div>
             </div>
 
@@ -477,13 +448,13 @@ export default function App() {
 
             {/* Box 4 */}
             <div className="bg-white rounded-xl p-6 border border-slate-200 hover:border-brand-blue transition-all duration-300 space-y-4">
-              <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-700">
-                <Gift size={18} />
+              <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center font-bold text-slate-700">
+                🇨🇴
               </div>
               <div className="space-y-1.5">
-                <h3 className="font-display font-black text-base text-slate-900">Obsequio Mundial</h3>
+                <h3 className="font-display font-black text-base text-slate-900">100% Orgullo Local</h3>
                 <p className="text-slate-500 text-xs leading-relaxed">
-                  Por la compra del combo familiar de 3 bodys te regalamos un accesorio oficial de Colombia (un juguetito de felpa o sonajero).
+                  Confeccionados en talleres locales de Medellín apoyando la industria y madres cabeza de familia de nuestro país.
                 </p>
               </div>
             </div>
@@ -681,7 +652,7 @@ export default function App() {
               <div className="space-y-2">
                 <h4 className="font-display font-black text-base text-white uppercase tracking-wider">Producto Incompleto</h4>
                 <p className="text-slate-400 text-xs leading-relaxed">
-                  Si te llega un combo de bodys y falta alguno o algún obsequio por error de empaque, te enviamos el faltante gratis.
+                  Si te llega un combo de bodys y falta alguno por error de empaque, te enviamos el faltante gratis.
                 </p>
               </div>
             </div>

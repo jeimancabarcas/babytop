@@ -23,6 +23,9 @@ export function OrderForm({ onOrderSuccess, selectedPackId }: OrderFormProps) {
   // Sizings for each item purchased (up to 3 items)
   const [itemSizes, setItemSizes] = useState<string[]>(["6-9 Meses", "3-6 Meses", "0-3 Meses"]);
 
+  // Selected colors for each item (up to 3 items)
+  const [itemColors, setItemColors] = useState<("yellow" | "blue" | "red")[]>(["yellow", "blue", "red"]);
+
   // Errors state
   const [phoneError, setPhoneError] = useState<string>("");
 
@@ -71,8 +74,13 @@ export function OrderForm({ onOrderSuccess, selectedPackId }: OrderFormProps) {
       return;
     }
 
-    // Capture the selected sizes for the items in the current package
-    const finalSizesLabel = itemSizes.slice(0, selectedPack.itemsCount).join(" + ");
+    // Capture the selected colors & sizes for the items in the current package
+    const finalSizesLabel = Array.from({ length: selectedPack.itemsCount })
+      .map((_, i) => {
+        const colorName = itemColors[i] === "yellow" ? "Amarillo" : itemColors[i] === "blue" ? "Azul" : "Rojo";
+        return `Body #${i + 1}: ${colorName} (${itemSizes[i]})`;
+      })
+      .join(" + ");
 
     // Generate random order id e.g. #COL-4829
     const randomNum = Math.floor(1000 + Math.random() * 9000);
@@ -186,44 +194,118 @@ export function OrderForm({ onOrderSuccess, selectedPackId }: OrderFormProps) {
           </div>
         </div>
 
-        {/* Step 2: Elegir las Tallas */}
+        {/* Step 2: Personalizar los Bodys */}
         <div>
           <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-2">
-            2. Elige tus tallas ideal
+            2. Personaliza tus Bodys (Color y Talla)
           </label>
           <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-4">
             <p className="text-xs text-slate-600 leading-relaxed font-bold">
-              Selecciona la talla de cada body que compone tu paquete:
+              Elige el color y la talla para cada body de tu paquete promocional:
             </p>
 
             {Array.from({ length: selectedPack.itemsCount }).map((_, i) => {
               return (
-                <div key={i} className="space-y-2 bg-white p-3 rounded-lg border border-slate-200">
-                  <span className="text-[11px] font-black text-brand-blue uppercase block tracking-wider">
-                    Talla para el Body #{i + 1}:
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {SIZES.map((size) => {
-                      const isSelected = itemSizes[i] === size.label;
-                      return (
-                        <button
-                          key={size.label}
-                          type="button"
-                          onClick={() => {
-                            const newSizes = [...itemSizes];
-                            newSizes[i] = size.label;
-                            setItemSizes(newSizes);
-                          }}
-                          className={`px-3 py-1.5 rounded-md text-xs font-bold cursor-pointer transition-all ${
-                            isSelected
-                              ? "bg-brand-yellow text-brand-blue font-black border border-brand-blue/20 shadow-sm"
-                              : "bg-slate-100 text-slate-600 border border-slate-200/50 hover:bg-slate-200"
-                          }`}
-                        >
-                          {size.label}
-                        </button>
-                      );
-                    })}
+                <div key={i} className="space-y-3 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                  <div className="flex justify-between items-center border-b border-slate-100 pb-2">
+                    <span className="text-xs font-extrabold text-slate-950 uppercase tracking-widest flex items-center gap-1.5">
+                      <span className="w-5 h-5 rounded-full bg-brand-blue text-brand-yellow font-display font-black text-[10px] flex items-center justify-center">
+                        {i + 1}
+                      </span>
+                      BODY #{i + 1}
+                    </span>
+                    <span className="text-[10px] font-bold text-slate-400 uppercase">
+                      Selección
+                    </span>
+                  </div>
+
+                  {/* Color choose layout */}
+                  <div className="space-y-1.5">
+                    <span className="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider block">
+                      Versión o Color:
+                    </span>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const newColors = [...itemColors];
+                          newColors[i] = "yellow";
+                          setItemColors(newColors);
+                        }}
+                        className={`px-3 py-1.5 rounded-lg border text-xs font-black flex items-center gap-2 transition-all cursor-pointer ${
+                          itemColors[i] === "yellow"
+                            ? "bg-amber-400 text-amber-950 border-amber-500 ring-2 ring-amber-300"
+                            : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
+                        }`}
+                      >
+                        <span className="w-2.5 h-2.5 rounded-full bg-amber-400 border border-white block"></span>
+                        Amarillo
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const newColors = [...itemColors];
+                          newColors[i] = "blue";
+                          setItemColors(newColors);
+                        }}
+                        className={`px-3 py-1.5 rounded-lg border text-xs font-black flex items-center gap-2 transition-all cursor-pointer ${
+                          itemColors[i] === "blue"
+                            ? "bg-blue-600 text-white border-blue-700 ring-2 ring-blue-400"
+                            : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
+                        }`}
+                      >
+                        <span className="w-2.5 h-2.5 rounded-full bg-blue-600 border border-white block"></span>
+                        Azul
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const newColors = [...itemColors];
+                          newColors[i] = "red";
+                          setItemColors(newColors);
+                        }}
+                        className={`px-3 py-1.5 rounded-lg border text-xs font-black flex items-center gap-2 transition-all cursor-pointer ${
+                          itemColors[i] === "red"
+                            ? "bg-brand-red text-white border-red-700 ring-2 ring-red-400"
+                            : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
+                        }`}
+                      >
+                        <span className="w-2.5 h-2.5 rounded-full bg-brand-red border border-white block"></span>
+                        Rojo
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Size choose layout */}
+                  <div className="space-y-1.5 pt-1">
+                    <span className="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider block">
+                      Talla Estimada:
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {SIZES.map((size) => {
+                        const isSelected = itemSizes[i] === size.label;
+                        return (
+                          <button
+                            key={size.label}
+                            type="button"
+                            onClick={() => {
+                              const newSizes = [...itemSizes];
+                              newSizes[i] = size.label;
+                              setItemSizes(newSizes);
+                            }}
+                            className={`px-2.5 py-1.5 rounded-md text-xs font-bold cursor-pointer transition-all ${
+                              isSelected
+                                ? "bg-brand-yellow text-brand-blue font-black border border-brand-blue/20 shadow-sm"
+                                : "bg-slate-100 text-slate-600 border border-slate-200/50 hover:bg-slate-200"
+                            }`}
+                          >
+                            {size.label}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
                 </div>
               );
@@ -340,63 +422,19 @@ export function OrderForm({ onOrderSuccess, selectedPackId }: OrderFormProps) {
         {/* Step 4: Método de pago */}
         <div>
           <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-2">
-            4. Método de Pago Garantizado
+            4. Método de Pago Único y Garantizado
           </label>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {/* Opción 1: CONTRAENTREGA */}
-            <div
-              onClick={() => setPaymentMethod("cod")}
-              className={`p-4 rounded-xl border-2 cursor-pointer flex items-center gap-3 transition-all ${
-                paymentMethod === "cod"
-                  ? "border-brand-blue bg-brand-yellow/5"
-                  : "border-slate-100 hover:border-slate-250"
-              }`}
-            >
-              <div
-                className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                  paymentMethod === "cod"
-                    ? "border-brand-blue bg-brand-blue text-brand-yellow"
-                    : "border-gray-300"
-                }`}
-              >
-                {paymentMethod === "cod" && <Check size={12} className="stroke-[3]" />}
-              </div>
-              <div>
-                <span className="font-display font-black text-xs uppercase block text-slate-800">
-                  Pago Contra Entrega (Efectivo)
-                </span>
-                <span className="text-[10px] text-slate-500 leading-tight">
-                  Pagas en efectivo al repartidor de la transportadora.
-                </span>
-              </div>
+          <div className="p-4 rounded-xl border border-emerald-250 bg-emerald-50/55 flex items-start gap-3">
+            <div className="w-10 h-10 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center flex-shrink-0 font-bold mt-0.5 animate-pulse">
+              💰
             </div>
-
-            {/* Opción 2: NEQUI */}
-            <div
-              onClick={() => setPaymentMethod("nequi")}
-              className={`p-4 rounded-xl border-2 cursor-pointer flex items-center gap-3 transition-all ${
-                paymentMethod === "nequi"
-                  ? "border-brand-blue bg-brand-yellow/5"
-                  : "border-slate-100 hover:border-slate-250"
-              }`}
-            >
-              <div
-                className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                  paymentMethod === "nequi"
-                    ? "border-brand-blue bg-brand-blue text-brand-yellow"
-                    : "border-gray-300"
-                }`}
-              >
-                {paymentMethod === "nequi" && <Check size={12} className="stroke-[3]" />}
-              </div>
-              <div>
-                <span className="font-display font-bold text-xs uppercase block text-slate-800">
-                  Transferencia Nequi
-                </span>
-                <span className="text-[10px] text-slate-500 leading-tight">
-                  Transfiere a nuestra línea empresarial contra entrega.
-                </span>
-              </div>
+            <div>
+              <span className="font-display font-black text-xs uppercase block text-emerald-950">
+                Pago Contra Entrega (Efectivo al Recibir)
+              </span>
+              <p className="text-[11px] text-emerald-800 font-medium leading-relaxed mt-1">
+                Para tu máxima tranquilidad, solo aceptamos pagos por contra entrega. **No debes pagar nada por anticipado.** Pagas en efectivo directamente al repartidor de la transportadora (Coordinadora/Servientrega/Envía) al momento de recibir tus bodys en tu hogar o trabajo.
+              </p>
             </div>
           </div>
         </div>
