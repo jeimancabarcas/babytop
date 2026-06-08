@@ -137,7 +137,7 @@ export default function App() {
               </span>
             </div>
             <span className="text-[10px] text-slate-400 uppercase tracking-widest font-black border-l border-slate-200 pl-2 ml-1 hidden sm:inline leading-none">
-              GOLCITO BEBÉ
+              Notreli
             </span>
           </div>
 
@@ -755,7 +755,7 @@ export default function App() {
           <div className="md:col-span-5 space-y-3.5">
             <div className="flex items-center gap-2 text-white">
               <span className="text-xl">🇨🇴</span>
-              <span className="font-display font-black tracking-tight text-sm">GOLCITO BEBÉ</span>
+              <span className="font-display font-black tracking-tight text-sm">NOTRELI</span>
             </div>
             <p className="text-[11px] leading-relaxed text-gray-400">
               Somos distribuidores nacionales autorizados de bodys para bebés con diseño exclusivo tricolor. Promovemos el orgullo colombiano con la mayor protección para tu pequeño estrella.
@@ -763,8 +763,8 @@ export default function App() {
             <div className="flex items-center gap-1.5 text-[11px] text-gray-300">
               <Mail size={14} className="text-amber-400" />
               <span>Soporte dropshipping: </span>
-              <a href="mailto:jeimancabarcas@gmail.com" className="hover:underline text-white font-mono">
-                jeimancabarcas@gmail.com
+              <a href="mailto:contacto@notreli.com" className="hover:underline text-white font-mono">
+                contacto@notreli.com
               </a>
             </div>
           </div>
@@ -796,7 +796,7 @@ export default function App() {
               <span>🛡️</span>
             </div>
             <p className="text-[10px] text-gray-500 leading-none">
-              &copy; {new Date().getFullYear()} Golcito Bebé. Reservados todos los derechos.
+              &copy; {new Date().getFullYear()} Notreli. Reservados todos los derechos.
             </p>
           </div>
 
